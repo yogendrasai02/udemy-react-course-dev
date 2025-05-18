@@ -94,9 +94,20 @@ function Menu() {
 // component for Footer
 function Footer() {
   const currentHour = new Date().getHours();
-  const openHour = 12,
+  const openHour = 14,
     closeHour = 22;
   const isOpen = currentHour >= openHour && currentHour <= closeHour;
+
+  if (!isOpen) {
+    return (
+      <footer>
+        <p>
+          We are happy to welcome you between {openHour}:00 and {closeHour}:00.
+        </p>
+      </footer>
+    );
+  }
+
   return (
     <footer>
       {isOpen && (
@@ -112,7 +123,12 @@ function Footer() {
 }
 
 function Pizza(props) {
-  const { name, photoName, ingredients, price } = props.pizza;
+  const { name, photoName, ingredients, price, soldOut } = props.pizza;
+
+  if (soldOut) {
+    return null;
+  }
+
   return (
     <li className="pizza">
       <img src={photoName} alt={name} />
