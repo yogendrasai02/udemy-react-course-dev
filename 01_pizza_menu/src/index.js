@@ -73,22 +73,39 @@ function Header() {
 
 // component for Menu
 function Menu() {
+  // const pizzas = pizzaData;
+  const pizzas = [];
   return (
     <main className="menu">
       <h2>Our Menu</h2>
-      <ul className="pizzas">
-        {pizzaData.map((pizza) => (
-          <Pizza pizza={pizza} key={pizza.name} />
-        ))}
-      </ul>
+      {pizzas.length > 0 && (
+        <ul className="pizzas">
+          {pizzas.map((pizza) => (
+            <Pizza pizza={pizza} key={pizza.name} />
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
 
 // component for Footer
 function Footer() {
+  const currentHour = new Date().getHours();
+  const openHour = 12,
+    closeHour = 22;
+  const isOpen = currentHour >= openHour && currentHour <= closeHour;
   return (
-    <footer>{new Date().toLocaleTimeString()} We are currently open!</footer>
+    <footer>
+      {isOpen && (
+        <div className="order">
+          <p>
+            We are open until {closeHour}:00. Come visit us or order online.
+          </p>
+          <button className="btn">Order Now</button>
+        </div>
+      )}
+    </footer>
   );
 }
 
