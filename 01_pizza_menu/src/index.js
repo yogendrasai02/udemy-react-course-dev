@@ -94,31 +94,31 @@ function Menu() {
 // component for Footer
 function Footer() {
   const currentHour = new Date().getHours();
-  const openHour = 14,
+  const openHour = 12,
     closeHour = 22;
   const isOpen = currentHour >= openHour && currentHour <= closeHour;
 
-  if (!isOpen) {
-    return (
-      <footer>
+  return (
+    <footer>
+      {isOpen ? (
+        <Order closeHour={closeHour} />
+      ) : (
         <p>
           We are happy to welcome you between {openHour}:00 and {closeHour}:00.
         </p>
-      </footer>
-    );
-  }
-
-  return (
-    <footer>
-      {isOpen && (
-        <div className="order">
-          <p>
-            We are open until {closeHour}:00. Come visit us or order online.
-          </p>
-          <button className="btn">Order Now</button>
-        </div>
       )}
     </footer>
+  );
+}
+
+function Order(props) {
+  return (
+    <div className="order">
+      <p>
+        We are open until {props.closeHour}:00. Come visit us or order online.
+      </p>
+      <button className="btn">Order Now</button>
+    </div>
   );
 }
 
