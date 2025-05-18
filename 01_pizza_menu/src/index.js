@@ -73,8 +73,7 @@ function Header() {
 
 // component for Menu
 function Menu() {
-  // const pizzas = pizzaData;
-  const pizzas = [];
+  const pizzas = pizzaData;
   return (
     <main className="menu">
       <h2>Our Menu</h2>
