@@ -12,17 +12,17 @@ function App() {
 
   function handlePrevious() {
     if (step <= 1) return;
-    setStep(step - 1);
+    setStep((s) => s - 1);
   }
 
   function handleNext() {
     if (step >= 3) return;
-    setStep(step + 1);
+    setStep((s) => s + 1);
   }
 
   return (
     <React.Fragment>
-      <button className="close" onClick={() => setIsOpen(!isOpen)}>
+      <button className="close" onClick={() => setIsOpen((prev) => !prev)}>
         &times;
       </button>
       {isOpen && (
