@@ -101,7 +101,7 @@ function Footer() {
   return (
     <footer>
       {isOpen ? (
-        <Order closeHour={closeHour} />
+        <Order openHour={openHour} closeHour={closeHour} />
       ) : (
         <p>
           We are happy to welcome you between {openHour}:00 and {closeHour}:00.
@@ -112,18 +112,20 @@ function Footer() {
 }
 
 function Order(props) {
+  const { closeHour, openHour } = props;
   return (
     <div className="order">
       <p>
-        We are open until {props.closeHour}:00. Come visit us or order online.
+        We are open from {openHour}:00 until {closeHour}:00. Come visit us or
+        order online.
       </p>
       <button className="btn">Order Now</button>
     </div>
   );
 }
 
-function Pizza(props) {
-  const { name, photoName, ingredients, price, soldOut } = props.pizza;
+function Pizza({ pizza }) {
+  const { name, photoName, ingredients, price, soldOut } = pizza;
 
   if (soldOut) {
     return null;
