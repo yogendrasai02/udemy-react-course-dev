@@ -74,15 +74,18 @@ function Header() {
 // component for Menu
 function Menu() {
   const pizzas = pizzaData;
+  // const pizzas = [];
   return (
     <main className="menu">
       <h2>Our Menu</h2>
-      {pizzas.length > 0 && (
+      {pizzas.length > 0 ? (
         <ul className="pizzas">
           {pizzas.map((pizza) => (
             <Pizza pizza={pizza} key={pizza.name} />
           ))}
         </ul>
+      ) : (
+        <p>We are still working on our menu. Please come back later.</p>
       )}
     </main>
   );
