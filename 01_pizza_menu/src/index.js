@@ -133,17 +133,13 @@ function Order(props) {
 function Pizza({ pizza }) {
   const { name, photoName, ingredients, price, soldOut } = pizza;
 
-  if (soldOut) {
-    return null;
-  }
-
   return (
-    <li className="pizza">
+    <li className={soldOut ? "pizza sold-out" : "pizza"}>
       <img src={photoName} alt={name} />
       <div>
         <h3>{name}</h3>
         <p>{ingredients}</p>
-        <span>${price + 1}</span>
+        <span>{soldOut ? "SOLD OUT" : price}</span>
       </div>
     </li>
   );
