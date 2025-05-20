@@ -19,10 +19,27 @@ function Logo() {
 }
 
 function Form() {
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    console.log("Submit Event:", event);
+  };
+
   return (
-    <div className="add-form">
-      <h2>What do you need for your trip? 😍</h2>
-    </div>
+    <form className="add-form" onSubmit={handleSubmit}>
+      <h3>What do you need for your trip? 😍</h3>
+      <select>
+        {/* options are from 1 to 20 */}
+        {Array.from({ length: 20 }, (currVal, index) => index + 1).map(
+          (value) => (
+            <option key={value} value={value}>
+              {value}
+            </option>
+          )
+        )}
+      </select>
+      <input type="text" placholder="Item..." />
+      <button type="submit">Add</button>
+    </form>
   );
 }
 
