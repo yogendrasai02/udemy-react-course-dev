@@ -11,6 +11,15 @@ function App() {
     setItems((items) => items.filter((item) => item.id !== itemId));
   };
 
+  const handleClearList = () => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete all items?"
+    );
+    if (confirmDelete) {
+      setItems([]);
+    }
+  };
+
   const handleToggleItem = (itemId) => {
     setItems((items) =>
       items.map((item) =>
@@ -27,6 +36,7 @@ function App() {
         items={items}
         onDeleteItem={handleDeleteItem}
         onToggleItem={handleToggleItem}
+        onClearList={handleClearList}
       />
       <Stats items={items} />
     </div>
@@ -85,7 +95,7 @@ function Form({ onAddItem }) {
   );
 }
 
-function PackingList({ items, onDeleteItem, onToggleItem }) {
+function PackingList({ items, onDeleteItem, onToggleItem, onClearList }) {
   const [sortBy, setSortBy] = useState("input"); // input | description | packed
 
   let sortedItems = [];
@@ -120,6 +130,7 @@ function PackingList({ items, onDeleteItem, onToggleItem }) {
           <option value="description">Sort by description</option>
           <option value="packed">Sort by packed status</option>
         </select>
+        <button onClick={onClearList}>Clear list</button>
       </div>
     </div>
   );
