@@ -1,0 +1,73 @@
+import { Grid, GridItem, Heading, Stack } from "@chakra-ui/react";
+import "./App.css";
+import { generateRandomId } from "./utils/utils";
+import type { Friend } from "./types/Friend";
+import FriendExpenseCard from "./components/FriendExpenseCard";
+import ModifyBillSplit from "./components/ModifyBillSplit";
+import { useState } from "react";
+import AddNewFriend from "./components/AddNewFriend";
+
+const INITIAL_FRIENDS: Friend[] = [
+  {
+    id: generateRandomId(),
+    name: "Kingston",
+    avatarUrl: "https://api.dicebear.com/9.x/adventurer/svg?seed=Kingston",
+    billSplit: {
+      billValue: 100,
+      myExpense: 60,
+      friendExpense: 40,
+      paidBy: "me",
+    },
+  },
+  {
+    id: generateRandomId(),
+    name: "Sarah",
+    avatarUrl: "https://api.dicebear.com/9.x/adventurer/svg?seed=Sarah",
+    billSplit: {
+      billValue: 80,
+      myExpense: 30,
+      friendExpense: 50,
+      paidBy: "friend",
+    },
+  },
+];
+
+function App() {
+  const [modifyBillSplitForFriendId, setModifyBillSplitForFriendId] = useState<
+    string | null
+  >(null);
+
+  const [friends, setFriends] = useState<Friend[]>(INITIAL_FRIENDS);
+
+  return (
+    <main id="app" style={{ padding: "24px" }}>
+      <Heading marginBottom="6">EAT N SPLIT</Heading>
+      <Grid templateColumns="1fr 1fr" gap="8">
+        <GridItem>
+          <Stack gap="4">
+            {friends.map((friendDetail) => (
+              <FriendExpenseCard
+                friendDetail={friendDetail}
+                modifyBillSplitForFriendId={modifyBillSplitForFriendId}
+                setModifyBillSplitForFriendId={setModifyBillSplitForFriendId}
+                key={friendDetail.id}
+              />
+            ))}
+            <AddNewFriend />
+          </Stack>
+        </GridItem>
+        {modifyBillSplitForFriendId !== null && (
+          <GridItem>
+            <ModifyBillSplit
+              friends={friends}
+              setFriends={setFriends}
+              modifyBillSplitForFriendId={modifyBillSplitForFriendId}
+            />
+          </GridItem>
+        )}
+      </Grid>
+    </main>
+  );
+}
+
+export default App;
