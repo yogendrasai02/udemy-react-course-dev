@@ -28,9 +28,17 @@ const FriendExpenseCard: React.FC<FriendExpenseCardProps> = ({
   const isModifyingCurrentFriend =
     friendDetail.id === modifyBillSplitForFriendId;
   const haveIPaid = friendDetail.billSplit.paidBy === "me";
-  const expenseText = haveIPaid
-    ? `Owes you $${friendDetail.billSplit.friendExpense}`
-    : `You owe $${friendDetail.billSplit.myExpense}`;
+  const noExpensesYet =
+    friendDetail.billSplit.myExpense === 0 &&
+    friendDetail.billSplit.friendExpense === 0;
+  let expenseText = "";
+  if (noExpensesYet) {
+    expenseText = "No expenses yet";
+  } else if (haveIPaid) {
+    expenseText = `Owes you $${friendDetail.billSplit.friendExpense}`;
+  } else {
+    expenseText = `You owe $${friendDetail.billSplit.myExpense}`;
+  }
   return (
     <Card.Root
       variant={isModifyingCurrentFriend ? "elevated" : undefined}
@@ -49,7 +57,11 @@ const FriendExpenseCard: React.FC<FriendExpenseCardProps> = ({
           </Avatar.Root>
           <Stack flex="1">
             <Heading>{friendDetail.name}</Heading>
-            <Text color={haveIPaid ? "green.500" : "red.500"}>
+            <Text
+              color={
+                noExpensesYet ? "gray.500" : haveIPaid ? "green.500" : "red.500"
+              }
+            >
               {expenseText}
             </Text>
           </Stack>
