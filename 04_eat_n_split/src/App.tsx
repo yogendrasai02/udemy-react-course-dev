@@ -54,6 +54,30 @@ function App() {
     setFriends((prevFriends) => [...prevFriends, newFriend]);
   }
 
+  function onUpdateFriendBillSplit(
+    friendId: string,
+    updatedBillValue: number,
+    updatedMyExpense: number,
+    updatedFriendExpense: number,
+    updatedPaidBy: "me" | "friend",
+  ) {
+    setFriends((prevFriends) =>
+      prevFriends.map((friend) =>
+        friend.id === friendId
+          ? {
+              ...friend,
+              billSplit: {
+                billValue: updatedBillValue,
+                myExpense: updatedMyExpense,
+                friendExpense: updatedFriendExpense,
+                paidBy: updatedPaidBy,
+              },
+            }
+          : friend,
+      ),
+    );
+  }
+
   return (
     <main id="app" style={{ padding: "24px" }}>
       <Heading marginBottom="6">EAT N SPLIT</Heading>
@@ -75,8 +99,9 @@ function App() {
           <GridItem>
             <ModifyBillSplit
               friends={friends}
-              setFriends={setFriends}
+              onUpdateFriendBillSplit={onUpdateFriendBillSplit}
               modifyBillSplitForFriendId={modifyBillSplitForFriendId}
+              setModifyBillSplitForFriendId={setModifyBillSplitForFriendId}
             />
           </GridItem>
         )}

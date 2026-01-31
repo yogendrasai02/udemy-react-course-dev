@@ -1,63 +1,138 @@
 import type { Friend } from "@/types/Friend";
 import {
+  Alert,
   Button,
   Card,
   Field,
-  Input,
   NativeSelect,
+  NumberInput,
   Stack,
 } from "@chakra-ui/react";
+import { useState } from "react";
 
 type ModifyBillSplitProps = {
   friends: Friend[];
-  setFriends: React.Dispatch<React.SetStateAction<Friend[]>>;
+  onUpdateFriendBillSplit: (
+    friendId: string,
+    updatedBillValue: number,
+    updatedMyExpense: number,
+    updatedFriendExpense: number,
+    updatedPaidBy: "me" | "friend",
+  ) => void;
   modifyBillSplitForFriendId: string;
+  setModifyBillSplitForFriendId: (id: string | null) => void;
 };
 
 const ModifyBillSplit = ({
   friends,
-  setFriends,
+  onUpdateFriendBillSplit,
   modifyBillSplitForFriendId,
+  setModifyBillSplitForFriendId,
 }: ModifyBillSplitProps) => {
   const friend = friends.find((f) => f.id === modifyBillSplitForFriendId);
 
-  if (!friend) {
-    return <div>Friend not found</div>;
-  }
-
-  console.log("Modifying bill split for:", friend);
-  const { billSplit } = friend;
+  const [billValue, setBillValue] = useState<number>(0);
+  const [myExpense, setMyExpense] = useState<number>(0);
+  const [friendExpense, setFriendExpense] = useState<number>(0);
+  const [paidBy, setPaidBy] = useState<"me" | "friend">("me");
 
   return (
     <Card.Root size="lg">
       <Card.Header>
-        <Card.Title>Modify bill split for {friend.name}</Card.Title>
+        <Card.Title>Modify bill split for {friend!.name}</Card.Title>
       </Card.Header>
       <Card.Body>
-        <Stack gap="12" css={{ "--field-label-width": "200px" }}>
-          <Field.Root orientation="horizontal">
-            <Field.Label>Bill Value (in $)</Field.Label>
-            <Input flex="1" variant="subtle" />
+        <Stack gap="12" css={{ "--field-label-width": "170px" }}>
+          <Field.Root orientation="horizontal" required>
+            <Field.Label>
+              Bill Value (in $) <Field.RequiredIndicator />{" "}
+            </Field.Label>
+            <NumberInput.Root
+              flex="1"
+              value={billValue.toString()}
+              onValueChange={(e) => {
+                setBillValue(+e.value);
+                setMyExpense(+e.value / 2);
+                setFriendExpense(+e.value / 2);
+              }}
+            >
+              <NumberInput.Control />
+              <NumberInput.Input />
+            </NumberInput.Root>
           </Field.Root>
-          <Field.Root orientation="horizontal">
-            <Field.Label>Your expense</Field.Label>
-            <Input flex="1" variant="subtle" />
+          <Field.Root orientation="horizontal" required>
+            <Field.Label>
+              Your expense <Field.RequiredIndicator />
+            </Field.Label>
+            <NumberInput.Root
+              flex="1"
+              value={myExpense.toString()}
+              onValueChange={(e) => {
+                const newMyExpense = +e.value;
+                if (newMyExpense > billValue) {
+                  return;
+                }
+                setMyExpense(+e.value);
+                setFriendExpense(billValue - +e.value);
+              }}
+            >
+              <NumberInput.Control />
+              <NumberInput.Input />
+            </NumberInput.Root>
           </Field.Root>
-          <Field.Root orientation="horizontal">
-            <Field.Label>{friend.name}'s expense</Field.Label>
-            <Input flex="1" variant="subtle" />
+          <Field.Root orientation="horizontal" required>
+            <Field.Label>
+              {friend!.name}'s expense <Field.RequiredIndicator />
+            </Field.Label>
+            <NumberInput.Root
+              flex="1"
+              value={friendExpense.toString()}
+              disabled
+            >
+              <NumberInput.Control />
+              <NumberInput.Input />
+            </NumberInput.Root>
           </Field.Root>
-          <Field.Root orientation="horizontal">
-            <Field.Label>Bill paid by</Field.Label>
-            <NativeSelect.Root flex="1" variant="subtle">
-              <NativeSelect.Field>
-                <option value="1">You</option>
-                <option value="2">{friend.name}</option>
+          <Field.Root orientation="horizontal" required>
+            <Field.Label>
+              Bill paid by <Field.RequiredIndicator />
+            </Field.Label>
+            <NativeSelect.Root flex="1">
+              <NativeSelect.Field
+                value={paidBy}
+                onChange={(e) => {
+                  setPaidBy(e.currentTarget.value as "me" | "friend");
+                }}
+              >
+                <option value="me">You</option>
+                <option value="friend">{friend!.name}</option>
               </NativeSelect.Field>
               <NativeSelect.Indicator />
             </NativeSelect.Root>
           </Field.Root>
-          <Button alignSelf="flex-start">Update split</Button>
+          <Alert.Root status="info" title="Preview of split">
+            <Alert.Indicator />
+            <Alert.Title>
+              {paidBy === "me"
+                ? `You lent $${friendExpense} to ${friend!.name}`
+                : `${friend!.name} lent you $${myExpense}`}
+            </Alert.Title>
+          </Alert.Root>
+          <Button
+            alignSelf="flex-start"
+            onClick={() => {
+              onUpdateFriendBillSplit(
+                friend!.id,
+                billValue,
+                myExpense,
+                friendExpense,
+                paidBy,
+              );
+              setModifyBillSplitForFriendId(null);
+            }}
+          >
+            Update split
+          </Button>
         </Stack>
       </Card.Body>
     </Card.Root>
