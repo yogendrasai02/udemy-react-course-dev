@@ -1,6 +1,6 @@
 import { Grid, GridItem, Heading, Stack } from "@chakra-ui/react";
 import "./App.css";
-import { generateRandomId } from "./utils/utils";
+import { generateRandomAvatarUrl, generateRandomId } from "./utils/utils";
 import type { Friend } from "./types/Friend";
 import FriendExpenseCard from "./components/FriendExpenseCard";
 import ModifyBillSplit from "./components/ModifyBillSplit";
@@ -11,7 +11,7 @@ const INITIAL_FRIENDS: Friend[] = [
   {
     id: generateRandomId(),
     name: "Kingston",
-    avatarUrl: "https://api.dicebear.com/9.x/adventurer/svg?seed=Kingston",
+    avatarUrl: generateRandomAvatarUrl(),
     billSplit: {
       billValue: 100,
       myExpense: 60,
@@ -22,7 +22,7 @@ const INITIAL_FRIENDS: Friend[] = [
   {
     id: generateRandomId(),
     name: "Sarah",
-    avatarUrl: "https://api.dicebear.com/9.x/adventurer/svg?seed=Sarah",
+    avatarUrl: generateRandomAvatarUrl(),
     billSplit: {
       billValue: 80,
       myExpense: 30,
@@ -39,6 +39,21 @@ function App() {
 
   const [friends, setFriends] = useState<Friend[]>(INITIAL_FRIENDS);
 
+  function onAddFriend(friendName: string, avatarUrl: string) {
+    const newFriend: Friend = {
+      id: generateRandomId(),
+      name: friendName,
+      avatarUrl,
+      billSplit: {
+        billValue: 0,
+        myExpense: 0,
+        friendExpense: 0,
+        paidBy: "me",
+      },
+    };
+    setFriends((prevFriends) => [...prevFriends, newFriend]);
+  }
+
   return (
     <main id="app" style={{ padding: "24px" }}>
       <Heading marginBottom="6">EAT N SPLIT</Heading>
@@ -53,7 +68,7 @@ function App() {
                 key={friendDetail.id}
               />
             ))}
-            <AddNewFriend />
+            <AddNewFriend onAddFriend={onAddFriend} />
           </Stack>
         </GridItem>
         {modifyBillSplitForFriendId !== null && (

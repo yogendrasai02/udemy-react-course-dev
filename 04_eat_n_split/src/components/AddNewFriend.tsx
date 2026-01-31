@@ -1,8 +1,26 @@
-import { Button, CloseButton, Dialog, Icon, Portal } from "@chakra-ui/react";
+import { generateRandomAvatarUrl } from "@/utils/utils";
+import {
+  Button,
+  CloseButton,
+  Dialog,
+  Field,
+  Icon,
+  Input,
+  Portal,
+  Stack,
+} from "@chakra-ui/react";
 import { PlusIcon } from "lucide-react";
 import type React from "react";
+import { useState } from "react";
 
-const AddNewFriend: React.FC = () => {
+type AddNewFriendProps = {
+  onAddFriend: (friendName: string, avatarUrl: string) => void;
+};
+
+const AddNewFriend: React.FC<AddNewFriendProps> = ({ onAddFriend }) => {
+  const [friendName, setFriendName] = useState<string>("");
+  const [avatarUrl, setAvatarUrl] = useState<string>(generateRandomAvatarUrl());
+
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -10,7 +28,7 @@ const AddNewFriend: React.FC = () => {
           <Icon size="sm">
             <PlusIcon />
           </Icon>
-          Add new split
+          Add new friend
         </Button>
       </Dialog.Trigger>
       <Portal>
@@ -18,19 +36,52 @@ const AddNewFriend: React.FC = () => {
         <Dialog.Positioner>
           <Dialog.Content>
             <Dialog.Header>
-              <Dialog.Title>Dialog Title</Dialog.Title>
+              <Dialog.Title>Add New Friend</Dialog.Title>
             </Dialog.Header>
             <Dialog.Body>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
-              </p>
+              <Stack gap="8" css={{ "--field-label-width": "100px" }}>
+                <Field.Root orientation="horizontal" required>
+                  <Field.Label>
+                    Friend Name <Field.RequiredIndicator />
+                  </Field.Label>
+                  <Input
+                    value={friendName}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                      setFriendName(e.target.value);
+                    }}
+                    flex="1"
+                  />
+                </Field.Root>
+                <Field.Root orientation="horizontal" required>
+                  <Field.Label>
+                    Avatar URL <Field.RequiredIndicator />
+                  </Field.Label>
+                  <Input
+                    value={avatarUrl}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                      setAvatarUrl(e.target.value);
+                    }}
+                    flex="1"
+                  />
+                </Field.Root>
+              </Stack>
             </Dialog.Body>
             <Dialog.Footer>
               <Dialog.ActionTrigger asChild>
                 <Button variant="outline">Cancel</Button>
               </Dialog.ActionTrigger>
-              <Button>Save</Button>
+              <Dialog.ActionTrigger asChild>
+                <Button
+                  onClick={() => {
+                    onAddFriend(friendName, avatarUrl);
+                    // reset states
+                    setFriendName("");
+                    setAvatarUrl(generateRandomAvatarUrl());
+                  }}
+                >
+                  Save
+                </Button>
+              </Dialog.ActionTrigger>
             </Dialog.Footer>
             <Dialog.CloseTrigger asChild>
               <CloseButton size="sm" />
